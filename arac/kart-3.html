@@ -1,0 +1,45 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Kart 3 – Evimdeki Tehlikeler</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#0b2429}svg{display:block;width:1000px;height:1400px}text{font-family:'Barlow Condensed',sans-serif}</style></head>
+<body><script type="module">
+import {Delaunay} from 'https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/+esm';
+let s=90210; const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const W=1000,H=1400;
+// Kırık zemin: düzensiz parçalar
+const pts=[];for(let i=0;i<150;i++){let b,bd=-1;for(let k=0;k<6;k++){const p=[R()*W,R()*H];const d=Math.min(1e9,...pts.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])));if(d>bd){bd=d;b=p}}pts.push(b)}
+const V=Delaunay.from(pts).voronoi([-20,-20,W+20,H+20]);
+const tones=['#ffcf3f','#f5bd2a','#e8a91a','#ffdb70','#d9960f','#ffe594','#f0b323'];
+const inset=(poly,d)=>{const c=poly.reduce((a,p)=>[a[0]+p[0]/poly.length,a[1]+p[1]/poly.length],[0,0]);return poly.map(p=>{const l=Math.hypot(p[0]-c[0],p[1]-c[1]);const k=Math.max(0,(l-d)/l);return[c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k]})};
+let g='';
+pts.forEach((p,i)=>{const poly=V.cellPolygon(i);if(!poly)return;const q=inset(poly.slice(0,-1),5);
+ g+=`<polygon points="${q.map(a=>a.map(n=>n.toFixed(1)).join()).join(' ')}" fill="${tones[Math.floor(R()*tones.length)]}"/>`;
+ // parça içi ikinci kırık
+ if(R()<.45){const a=q[0],b=q[Math.floor(q.length/2)];g+=`<path d="M${a} L${b}" stroke="#071b1f" stroke-width="4"/>`}});
+// Fay hattı
+let f='M-10 1010',x=-10,y=1010;while(x<W+10){x+=28+R()*60;y+=-34+R()*22+(R()<.3?46:0);f+=` L${x.toFixed(0)} ${y.toFixed(0)}`}
+// Sismograf çizgisi
+let z='M0 1330';for(let i=0;i<=W;i+=9){const e=Math.exp(-Math.pow((i-500)/120,2))*52+4;z+=` L${i} ${(1330+(R()*2-1)*e).toFixed(0)}`}
+const bag=`<g transform="translate(470 610)">
+ <g transform="rotate(19)"><path d="M-170 -400 L170 -400 L170 270 L-170 270Z" fill="#c9430f"/><path d="M170 -400 L236 -366 L236 292 L170 270Z" fill="#7c2608"/>
+ <path d="M-146 -374 h136 v620 h-136z M10 -374 h136 v620 h-136z" fill="#ff5a1f"/><path d="M-122 -346 h88 v240 h-88z M34 -346 h88 v240 h-88z M-122 -70 h88 v284 h-88z M34 -70 h88 v284 h-88z" fill="#e24a12"/>
+ <rect x="-40" y="-64" width="18" height="90" rx="9" fill="#f3efe4"/><rect x="22" y="-64" width="18" height="90" rx="9" fill="#f3efe4"/></g>
+ <g transform="translate(330 -330) rotate(34)"><rect x="-100" y="-62" width="200" height="130" rx="18" fill="#14424a"/><path d="M-34 -62 v-28 h68 v28" fill="none" stroke="#14424a" stroke-width="18"/><path d="M-60 -62v130M60 -62v130" stroke="#8fd0d8" stroke-width="14"/></g>
+ <g transform="translate(210 150)"><circle r="176" fill="#0b2429"/><circle r="138" fill="#f3efe4"/><path d="M118 128 L236 262" stroke="#0b2429" stroke-width="66" stroke-linecap="round"/><path d="M0 -92 L98 78 L-98 78Z" fill="#c9430f" stroke="#c9430f" stroke-width="22" stroke-linejoin="round"/><path d="M-12 -38 h24 l-6 66 h-12z" fill="#f3efe4"/><circle cy="54" r="13" fill="#f3efe4"/></g>
+</g>`;
+const ic=(x,y,r,b)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="#f3efe4" stroke="#0b2429" stroke-width="8" stroke-linejoin="round">${b}</g>`;
+const icons=ic(130,330,-16,'<path d="M-70 -50h140v92h-140z" fill="#14424a"/><path d="M-30 42l-14 28h88l-14 -28z"/>')
+ +ic(150,880,10,'<ellipse rx="46" ry="68" fill="#8fd0d8"/><path d="M-20 -58l22 50 -30 34 36 38" fill="none"/>')
+ +ic(905,560,-12,'<path d="M-54 -76h108v152h-108z" fill="#8fd0d8"/><path d="M0 -76v152M-54 0h108"/>')
+ +ic(880,980,14,'<path d="M-56 -46h112v96h-112z" fill="#e0a052"/><path d="M-14 -46h28v40h-28z"/>');
+document.body.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+<rect width="${W}" height="${H}" fill="#071b1f"/>${g}
+<path d="${f}" fill="none" stroke="#071b1f" stroke-width="30"/><path d="${f}" fill="none" stroke="#c9430f" stroke-width="9"/>
+${bag}${icons}
+<path d="M0 0H470L424 152H0Z" fill="#f3efe4"/><text x="44" y="112" font-size="104" font-weight="800" fill="#0b2429">KART 3</text>
+<g><path d="M0 1000 L660 1030 L624 1262 L0 1262Z" fill="#0b2429"/>
+<text transform="translate(44 1116) rotate(2.6)" font-size="112" font-weight="800" fill="#f3efe4">EVİMDEKİ</text>
+<text transform="translate(44 1222) rotate(2.6)" font-size="112" font-weight="800" fill="#ffcf3f">TEHLİKELER</text></g>
+<path d="M676 1108 L930 1122 L922 1250 L664 1240Z" fill="#0b2429"/><text x="696" y="1172" font-size="44" font-weight="800" fill="#f3efe4">Telefonunu</text><text x="696" y="1222" font-size="44" font-weight="800" fill="#f3efe4">bu karta tut</text>
+<rect y="1268" width="${W}" height="132" fill="#0b2429"/><path d="${z}" fill="none" stroke="#ff5a1f" stroke-width="7"/></svg>`);
+await document.fonts.load('800 40px "Barlow Condensed"');
+</script></body></html>

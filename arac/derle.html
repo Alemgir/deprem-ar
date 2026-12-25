@@ -1,0 +1,9 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Kart derleyici</title><body><pre id="log">Derleniyor…</pre><script type="module">
+// Kullanım: python3 arac/sunucu.py  →  http://localhost:8081/arac/derle.html?kart=kart-1.png&cikti=kart-1.mind
+import {Compiler} from 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js';
+const q=new URLSearchParams(location.search),log=t=>document.getElementById('log').textContent+='\n'+t;
+const imgs=await Promise.all((q.get('kart')||'kart-1.png').split(',').map(async k=>{const i=new Image();i.src='../assets/'+k;await i.decode();return i}));
+const c=new Compiler();await c.compileImageTargets(imgs,p=>document.title='%'+p.toFixed(0));
+const r=await fetch('/kaydet/'+(q.get('cikti')||'kart-1.mind'),{method:'POST',body:c.exportData()});
+log('Kaydedildi: '+await r.text()+' bayt');window.BITTI=true;
+</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2429">
+<title>Deprem Hazırlık Kartları</title>
+<meta name="description" content="Kartı kamerana göster, depreme üç boyutlu oyunlarla hazırlan.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff5a1f'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23f3efe4'/></svg>">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-mod="giris">
+<video id="kamera" playsinline muted></video>
+<canvas id="sahne" aria-label="Seçilen kartın üç boyutlu sahnesi"></canvas>
+
+<main id="giris">
+  <h1></h1>
+  <p id="alt"></p>
+  <div id="secim" role="group" aria-label="Kart seç"></div>
+  <div class="dugmeler">
+    <button class="ana" id="ar">Kamerayla oyna</button>
+    <button class="ikinci" id="kartsiz">Kartsız oyna</button>
+  </div>
+  <p id="hata" role="alert" hidden></p>
+  <a href="yazdir.html">Kartları yazdır</a>
+</main>
+
+<header id="ust">
+  <div class="durum"><span id="sayac"></span><div id="ilerleme" aria-hidden="true"></div></div>
+  <button class="yuvarlak" id="ses" aria-label="Ses"></button>
+  <button class="yuvarlak" id="cik" aria-label="Çık"></button>
+</header>
+
+<section id="tarama" hidden>
+  <div class="cerceve"><img src="assets/kart-1.png" alt=""><img src="assets/kart-2.png" alt=""><img src="assets/kart-3.png" alt=""><img src="assets/kart-4.png" alt=""><img src="assets/kart-5.png" alt=""></div>
+  <p id="tarama-yazi" role="status">Kamerayı karta tut</p>
+  <button class="ikinci" id="kartsiz2">Kartsız devam et</button>
+</section>
+
+<p id="ipucu" hidden></p>
+<noscript>Bu uygulama için JavaScript gerekiyor.</noscript>
+<script type="module" src="js/uygulama.js"></script>
+</body>
+</html>
